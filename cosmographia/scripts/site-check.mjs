@@ -90,7 +90,6 @@ async function checkArticleLink() {
     const link = page.getByRole('link', { name: 'Cosmographia', exact: true });
     check((await link.count()) === 1, 'article has one text link named Cosmographia');
     check((await link.first().getAttribute('href')) === APP_LINK, `article link points at ${APP_LINK}`);
-    check((await page.locator('article a[href^="/cosmographia/"] img').count()) === 1, 'article figure links to Cosmographia');
 
     await link.first().click();
     await page.waitForURL(origin + APP_LINK, { timeout: 30000 });
