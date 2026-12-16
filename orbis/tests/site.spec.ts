@@ -13,19 +13,16 @@ test("the article addendum links to Orbis without replacing the original app", a
   );
   await expect(
     page.getByRole("heading", {
-      name: "Addendum — 9 September 2026",
+      name: "Addendum",
       exact: true,
     }),
   ).toBeVisible();
-  const original = page.getByRole("link", {
-    name: "original sixteen-model visualisation",
-    exact: true,
-  });
+  const original = page.locator('article a[href^="/space/"]:has(img)');
   await expect(original).toHaveAttribute(
     "href",
     "/space/#stage=ptolemy&follow=mars&view=orbit&frame=center&speed=3",
   );
-  await expect(page.locator('article a[href^="/space/"] img')).toHaveCount(1);
+  await expect(original).toHaveCount(1);
   await original.click();
   await expect(page).toHaveURL(/\/space\/#stage=ptolemy/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -38,7 +35,7 @@ test("the article addendum links to Orbis without replacing the original app", a
 
   await page.goto(articleURL);
   const orbis = page.getByRole("link", {
-    name: "Orbis — The Changing Heavens",
+    name: "Orbis",
     exact: true,
   });
   await expect(orbis).toHaveAttribute("href", "/orbis/?era=ptolemy");

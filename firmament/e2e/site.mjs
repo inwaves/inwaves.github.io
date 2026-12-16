@@ -8,7 +8,7 @@
  * output and checks, in headless Chromium:
  *
  *   1. that the third-party notices and the provenance notes are in the build;
- *   2. that the article's addendum is there with its figure, and that its link opens the
+ *   2. that the article's addendum is there, and that its link opens the
  *      application on the worldview and the body it names;
  *   3. that every worldview loads from its own link and draws a picture, from outside and from
  *      the Earth, with no console errors, page errors or failed requests;
@@ -36,8 +36,7 @@ const HERE = fileURLToPath(new URL('.', import.meta.url));
 const SITE = resolve(process.env.SITE ?? join(HERE, '..', '..', 'public'));
 const MOUNT = '/firmament/';
 const ARTICLE = '/posts/conceptions-of-the-heavens/';
-const ADDENDUM = 'Addendum \u2014 18 September 2026';
-const FIGURE = '/images/conceptions-of-the-heavens/firmament-aristotle.jpg';
+const ADDENDUM = 'Addendum';
 const VIEWPORT = { width: 1280, height: 720 };
 
 /**
@@ -186,13 +185,7 @@ async function theArticleLinksHere(context, origin, problems) {
   await page.goto(`${origin}${ARTICLE}`);
 
   const heading = await page.getByRole('heading', { name: ADDENDUM, exact: true }).count();
-  record('the article carries the dated addendum', heading === 1, `headings named "${ADDENDUM}": ${heading}`);
-
-  const figure = page.locator(`article a[href^="${MOUNT}"] img`);
-  const figures = await figure.count();
-  const drawn = figures === 1 ? await figure.evaluate((img) => img.complete && img.naturalWidth > 0 && img.getAttribute('src')) : null;
-  const figureLink = figures === 1 ? await page.locator(`article a[href^="${MOUNT}"]:has(img)`).getAttribute('href') : null;
-  record('its figure loads and links to the worldview it shows', drawn === FIGURE && figureLink === `${MOUNT}#era=aristotle`, `figures: ${figures}; image: ${drawn}; links to: ${figureLink}`);
+  record('the article carries the addendum', heading === 1, `headings named "${ADDENDUM}": ${heading}`);
 
   const link = page.getByRole('link', { name: 'Firmament', exact: true });
   const href = (await link.count()) === 1 ? await link.getAttribute('href') : null;
